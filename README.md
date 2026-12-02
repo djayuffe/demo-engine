@@ -121,7 +121,8 @@ make run-hyperfractal     # supplied quantum hyperfractal, native GPU scene 29
 make run-wireframe        # Impossible Wireframe show
 make run-c64-layer        # every wireframe scene through the global VIC-II/PAL layer
 make run-part-1           # act one: the full Impossible Wireframe show
-make run-part-2           # act two: dedicated C64 PulseGrid/VIC-II/PAL showcase
+make run-part-2           # act two: standalone HiFi VIC-II Engine
+make run-vic2-hifi        # standalone HiFi VIC-II Engine
 make run-pulsegrid        # supplied PulseGrid composition, native wireframe scene 73
 make run-c64-pulsegrid    # 320x200 PAL/C64 3D voxel version, scene 74
 make run-hello            # minimal engine example
@@ -150,9 +151,10 @@ material drives cyan/violet/pink seams and signal packets from the music while
 keeping post distortion restrained for a crisp silhouette.
 
 The two act targets split the presentation into the full procedural wireframe
-show (`make run-part-1`) and a dedicated C64 showcase (`make run-part-2`). Part 2
-starts directly on scene 74 at native render quality, with the C64/PAL layer on
-and the classic blue display background.
+show (`make run-part-1`) and a standalone HiFi VIC-II Engine (`make run-part-2`).
+The dedicated executable runs only the C64 3D reactor, starts with the VIC-II/PAL
+layer on, and updates geometry at the PAL 50 Hz cadence while reusing GPU buffers
+between fields. Run it directly with `make run-vic2-hifi`.
 
 Press **Left/Right** to change scenes, **P** to pause Atlas motion and **Q** or
 **Escape** to quit. Full Atlas controls and the scene matrix are in

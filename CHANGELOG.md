@@ -1,6 +1,7 @@
 # Native PulseGrid model — 2026-11-12
 
 - Split the presentation into two explicit acts: Part 1 launches the full wireframe show; Part 2 launches scene 74 as a dedicated C64/VIC-II/PAL showcase at native quality, with logo cards off and the classic blue display background.
+- Give Part 2 its own `vic2_hifi` executable and HiFi VIC-II Engine driver. It contains only the dedicated C64 reactor, defaults to the global VIC-II/PAL layer, advances geometry at 50 Hz and reuses immutable meshes/GPU buffers between fields.
 - Add original VIC-II demoscene effects to the GPU display layer: six character-clock-stepped raster-scroll bands, animated colour-RAM cells, and raster-multiplexed 24×21 multicolour sprite echoes. Shared beat and music signals drive their timing and energy.
 - Promote the C64 presentation to an independent engine-wide layer: `--c64-layer` applies it to every shared-renderer scene without replacing that scene's 3D wire material, `--no-c64-layer` overrides demo defaults, and X toggles it live. Scene 74 continues to select it automatically.
 - Move the enhanced C64 eye-candy entirely into the GPU post pass: corrected logical-pixel clamping, curved CRT sampling, composite-video luma taps, music/beat-driven VIC-II border raster bars, responsive scanline beams, raster-correct PAL phase, phosphor flare, RGB shadow mask and tube vignette—no per-frame CPU geometry or readback.

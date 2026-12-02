@@ -38,6 +38,7 @@ CMAKE       ?= cmake
 CTEST       ?= ctest
 BIN         := $(BUILD_DIR)/hold_infinity
 WIREFRAME   := $(BUILD_DIR)/impossible_wireframe
+VIC2_HIFI   := $(BUILD_DIR)/vic2_hifi
 HELLO       := $(BUILD_DIR)/hello_demo
 RIPPLE      := $(BUILD_DIR)/ripple_demo
 ATLAS_RENDER := $(BUILD_DIR)/demos/atlas/atlas_render
@@ -55,7 +56,7 @@ CMAKE_FLAGS := -DCMAKE_BUILD_TYPE=$(TYPE) -DIW_BUILD_TESTS=ON $(CMAKE_EXTRA)
 # the build-type / generator case.)
 STAMP := $(BUILD_DIR)/.stamp
 
-.PHONY: all configure build test run run-part-1 run-part-2 run-atlas run-aviation run-mobius run-quantum run-black-hole run-hyperfractal run-atlas-reference run-atlas-advanced run-wireframe run-c64-layer run-pulsegrid run-c64-pulsegrid run-silicon run-hello run-ripple run-pulse clean reconfigure diag help stamp
+.PHONY: all configure build test run run-part-1 run-part-2 run-vic2-hifi run-atlas run-aviation run-mobius run-quantum run-black-hole run-hyperfractal run-atlas-reference run-atlas-advanced run-wireframe run-c64-layer run-pulsegrid run-c64-pulsegrid run-silicon run-hello run-ripple run-pulse clean reconfigure diag help stamp
 
 all: build
 
@@ -135,7 +136,10 @@ run-part-1: build
 	$(WIREFRAME) --no-c64-layer
 
 run-part-2: build
-	$(WIREFRAME) --scene 74 --c64-layer --quality 1 --no-logo --background-style classic
+	$(VIC2_HIFI) --quality 1 --no-logo --background-style classic
+
+run-vic2-hifi: build
+	$(VIC2_HIFI) --quality 1 --no-logo --background-style classic
 
 run-c64-layer: build
 	$(WIREFRAME) --c64-layer
@@ -200,6 +204,7 @@ help:
 	@echo "  run-wireframe   Build + launch the previous wireframe show"
 	@echo "  run-part-1      Launch act one: the full wireframe show"
 	@echo "  run-part-2      Launch act two: dedicated C64/VIC-II/PAL 3D show"
+	@echo "  run-vic2-hifi   Launch the standalone HiFi VIC-II Engine"
 	@echo "  run-c64-layer   Build + launch every wireframe scene through the C64 layer"
 	@echo "  run-pulsegrid   Build + launch the native PulseGrid model (scene 73)"
 	@echo "  run-c64-pulsegrid Build + launch the PAL/C64 3D model (scene 74)"
