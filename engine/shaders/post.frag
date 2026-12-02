@@ -317,7 +317,10 @@ void main(){
   hdr=pow(max(hdr,0.),vec3(mix(.86,1.0,hasLogo)));
   if(uC64>.5){
     ivec2 logical=ivec2(floor(baseUv*vec2(320.,200.)));
-    hdr=nearestC64(clamp(hdr*1.55+bayer4(logical)*.10,0.,1.));
+    // Let the HDR bloom pyramid contribute before VIC-II palette mapping. The
+    // resulting phosphor halo is still quantized to real palette entries.
+    vec3 phosphor=texture(uBloom,suv).rgb;
+    hdr=nearestC64(clamp(hdr*1.78+phosphor*.48+bayer4(logical)*.10,0.,1.));
     // Power-on defaults: blue screen (colour 6) inside a light-blue border
     // (colour 14). Up to this point every pixel is a literal VIC-II colour.
     if(dot(hdr,hdr)<1e-6)hdr=c64Color(6);
@@ -380,7 +383,10 @@ void main(){
     // This happens after VIC-II palette lookup, as it would on a real display.
     float beamPhase=fract(c64Raster.y);
     float beamShape=exp(-pow((beamPhase-.5)/(.29+.025*beat),2.));
-    float scanline=.55+.45*beamShape;
+    // Keep the PAL beam texture visible without crushing the 3D wire signal.
+    // At 1080p each logical raster line spans several display rows, so a dark
+    // trough below .75 reads as missing geometry instead of phosphor shading.
+    float scanline=.78+.22*beamShape;
     int rasterLine=int(floor(c64Raster.y));
     float palPhase=(rasterLine&1)==0?1.:-1.;
     vec3 displayPal=rgbToPal(hdr);

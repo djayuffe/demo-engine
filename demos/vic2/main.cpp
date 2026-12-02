@@ -41,8 +41,8 @@ public:
     out.retainedMesh = mesh_;
     out.revision = field_ + 1;
     out.sceneIndex = 74;
-    out.scale = 1.34f;
-    out.lineWidth = 2.15f;
+    out.scale = 1.47f;
+    out.lineWidth = 2.75f;
     out.fxAmount = .12f;
     out.wireStyle = 3;
     out.travelers = false;

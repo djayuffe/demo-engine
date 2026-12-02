@@ -89,12 +89,12 @@ void main(){
     // rainbow. Values come from the canonical 16-colour C64 palette above.
     ivec3 cell=ivec3(floor((p+vec3(3.))*4.));
     int phase=int(floor(uTime*8.))+cell.x+cell.y*3+cell.z*5;
-    int bright[8]=int[8](3,14,13,7,10,15,1,4);
+    int bright[8]=int[8](3,13,7,10,14,1,13,3);
     vec3 color=c64Palette(bright[(phase%8+8)%8]);
     float raster=step(.055,fract(gAlong*40.+float(cell.x+cell.y)));
     float pk=packet(clamp(gAlong,0.,1.),gEdge,floor(uTime*50.)/50.,music);
     color=mix(color,c64Palette(1),pk*.72);
-    FragColor=vec4(color*uGain*3.10*edge*(.68+.32*vDepth)*raster,1.0);
+    FragColor=vec4(color*uGain*4.80*edge*(.72+.28*vDepth)*raster,1.0);
     return;
   }
 
