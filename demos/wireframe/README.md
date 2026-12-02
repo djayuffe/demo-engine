@@ -162,6 +162,11 @@ SDL2 and libopenmpt play the default soundtrack, *Stars* by cs127 (CC BY 4.0, se
 ## Build and run
 From the repository root: `make run` (see the [root README](../../README.md#build) for dependencies and macOS notes), or `./build/impossible_wireframe [options]`.
 
+The two-act presentation uses `make run-part-1` for the full wireframe set and
+`make run-part-2` for the dedicated C64 PulseGrid/VIC-II/PAL showcase. Part 2
+starts at scene 74 with the C64 layer enabled, native render quality, no logo
+cards and the classic VIC-II blue palette.
+
 ## Tests and CI
 `make test` builds and runs `geometry_tests` (about 8 s). Project targets compile with `-Wall -Wextra -Wpedantic -Werror` (`/W4 /WX` on MSVC). The suite checks:
 - canonical V/E/F counts for the tesseract, 16-cell, 24-cell and 600-cell, and V/E for the 120-cell;

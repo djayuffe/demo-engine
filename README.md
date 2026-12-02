@@ -120,6 +120,8 @@ make run-black-hole       # ray-lensed black hole + 131K GPU physics particles, 
 make run-hyperfractal     # supplied quantum hyperfractal, native GPU scene 29
 make run-wireframe        # Impossible Wireframe show
 make run-c64-layer        # every wireframe scene through the global VIC-II/PAL layer
+make run-part-1           # act one: the full Impossible Wireframe show
+make run-part-2           # act two: dedicated C64 PulseGrid/VIC-II/PAL showcase
 make run-pulsegrid        # supplied PulseGrid composition, native wireframe scene 73
 make run-c64-pulsegrid    # 320x200 PAL/C64 3D voxel version, scene 74
 make run-hello            # minimal engine example
@@ -138,6 +140,7 @@ Any live Atlas scene can be selected directly:
 ./build/impossible_wireframe --scene 73       # native PulseGrid model
 ./build/impossible_wireframe --scene 74       # C64 16-colour 3D version
 ./build/impossible_wireframe --c64-layer      # apply C64 presentation to every scene; X toggles live
+./build/impossible_wireframe --scene 74 --c64-layer --quality 1 --no-logo --background-style classic
 ```
 
 PulseGrid Reactor is a standalone 3D object with a rounded chassis, sculpted
@@ -145,6 +148,11 @@ counter-rotating heart, six coiled power buses and orbital gimbals, supported by
 floor reflections and expanding rhythm rings. Its dedicated emissive circuit
 material drives cyan/violet/pink seams and signal packets from the music while
 keeping post distortion restrained for a crisp silhouette.
+
+The two act targets split the presentation into the full procedural wireframe
+show (`make run-part-1`) and a dedicated C64 showcase (`make run-part-2`). Part 2
+starts directly on scene 74 at native render quality, with the C64/PAL layer on
+and the classic blue display background.
 
 Press **Left/Right** to change scenes, **P** to pause Atlas motion and **Q** or
 **Escape** to quit. Full Atlas controls and the scene matrix are in
