@@ -167,6 +167,8 @@ void Renderer::bindWireProgram() {
   uGain_ = glGetUniformLocation(selected, "uGain");
   uStyle_ = glGetUniformLocation(selected, "uStyle");
   uMusicLevel_ = glGetUniformLocation(selected, "uMusicLevel");
+  uWireBeatDrive_ = glGetUniformLocation(selected, "uBeatDrive");
+  uWireMusicBands_ = glGetUniformLocation(selected, "uMusicBands");
   uTessMax_ = glGetUniformLocation(selected, "uTessMax");
   if (uTessMax_ >= 0) glUniform1f(uTessMax_, float(tessellationLimit_));
 }
@@ -553,6 +555,8 @@ bool Renderer::draw(float t, int width, int height, float aspect, int sceneIndex
     glUniform4fv(uGpuWave_, 1, gpuWave_);
     submitGpuEffect();
     if (uMusicLevel_ >= 0) glUniform1f(uMusicLevel_, ml);
+    if (uWireBeatDrive_ >= 0) glUniform4f(uWireBeatDrive_, beat_.pulse, beat_.flash, beat_.bass, beat_.phase);
+    if (uWireMusicBands_ >= 0) glUniform3fv(uWireMusicBands_, 1, musicBands_);
     glUniform3f(uColor_, 1.2f + .75f * ml, 1.55f + .35f * ml, 2.1f + 1.1f * ml);
     const float wpx = setWireWidth(lineWidth, ml);
     if (uGain_ >= 0) glUniform1f(uGain_, wiregain::forWidth(edgeCount_ * std::max(1, gpuEffect_.instances), wpx, wideWires_) * (1.f + .22f * beat_.pulse) * (1.f - .22f * logoVis_));
@@ -584,6 +588,8 @@ bool Renderer::draw(float t, int width, int height, float aspect, int sceneIndex
   glUniform4fv(uGpuWave_, 1, gpuWave_);
   submitGpuEffect();
   if (uMusicLevel_ >= 0) glUniform1f(uMusicLevel_, ml);
+  if (uWireBeatDrive_ >= 0) glUniform4f(uWireBeatDrive_, beat_.pulse, beat_.flash, beat_.bass, beat_.phase);
+  if (uWireMusicBands_ >= 0) glUniform3fv(uWireMusicBands_, 1, musicBands_);
   glUniform3f(uColor_, 1.2f + .75f * ml, 1.55f + .35f * ml, 2.1f + 1.1f * ml);
   const float wpx = setWireWidth(lineWidth, ml);
   if (uGain_ >= 0) glUniform1f(uGain_, wiregain::forWidth(edgeCount_ * std::max(1, gpuEffect_.instances), wpx, wideWires_) * (1.f + .22f * beat_.pulse));

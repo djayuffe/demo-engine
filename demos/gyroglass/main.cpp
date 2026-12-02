@@ -1,5 +1,6 @@
 // Aurora Orrery: a silent, standalone presentation of the Gyroglass model.
 #include "Engine.hpp"
+#include "MusicCatalog.hpp"
 #include "ShowpieceGeometry.hpp"
 #include <algorithm>
 #include <cmath>
@@ -14,7 +15,9 @@ public:
     c.title = "Aurora Orrery";
     c.version = "1.0";
     c.binaryName = "aurora_orrery";
-    c.defaultBpm = 112.0;
+    c.defaultBpm = 128.0;
+    c.musicFiles = musiccat::playlist();
+    c.defaultTrack = 3; // Wireframe Pulse: CC0, 128 BPM, authored for the pulsing wire show.
     c.logoShow = false;
     c.fxAmount = .78f;
     return c;
@@ -36,7 +39,8 @@ public:
     // the engine so unchanged frames do not upload the same vertices again.
     const uint64_t tick = uint64_t(std::floor(std::max(0.0, f.effectTime) * 24.0));
     if (!mesh_ || tick != tick_) {
-      mesh_ = std::make_shared<Mesh3>(geo::gyroglassOrrery(float(tick) / 24.f));
+      const float bass=f.music.active?f.music.bass:0.f;
+      mesh_ = std::make_shared<Mesh3>(geo::gyroglassOrrery(float(tick) / 24.f,f.beat.pulse,bass));
       tick_ = tick;
     }
     out.retainedMesh = mesh_;
@@ -47,6 +51,11 @@ public:
     out.fxAmount = .78f;
     out.wireStyle = 4;
     out.travelers = false;
+    // Low-amplitude GPU ribbon deformation swells on detected attacks while
+    // preserving the mechanical silhouette between beats.
+    out.gpuWave[0] = .012f + .062f * f.beat.pulse;
+    out.gpuWave[1] = 2.7f;
+    out.gpuWave[2] = .85f;
 
     const float yaw = float(f.effectTime) * .12f + orbit_;
     const float pitch = .16f * std::sin(float(f.effectTime) * .19f);
@@ -54,6 +63,7 @@ public:
     const float inverse[9] = {cy, 0, -sy, sp * sy, cp, sp * cy, cp * sy, -sp, cp * cy};
     std::copy(inverse, inverse + 9, out.modelTransform);
     out.ticker = "AURORA ORRERY  /  GYROGLASS ARMILLARY  /  COUNTER-ROTATING WORLDS";
+    if (!f.musicPath.empty()) out.ticker += "  /  " + musiccat::credit(f.musicPath);
     return true;
   }
 

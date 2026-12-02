@@ -701,6 +701,7 @@ int run(Demo& demo, int argc, char** argv) {
     const float scale = std::min(1.48f, 1.92f / (radius + std::abs(frame.gpuWave[0]))) * frame.scale *
                         (1.f + .025f * fi.beat.pulse);
     r.setBeatDrive(fi.beat);
+    r.setMusicBands(music.bass,music.mid,music.treble);
     r.setWireStyle(frame.wireStyle);
     r.setGpuWave(frame.gpuWave);
     r.setGpuEffect(frame.gpuEffect);

@@ -126,7 +126,7 @@ make run-vic2-hifi        # standalone HiFi VIC-II Engine
 make run-pulsegrid        # supplied PulseGrid composition, native wireframe scene 73
 make run-c64-pulsegrid    # 320x200 PAL/C64 3D voxel version, scene 74
 make run-gyroglass        # animated armillary model + aurora-glass GPU material, scene 75
-make run-aurora-orrery    # standalone, silent Aurora Orrery with a layered nebula art background
+make run-aurora-orrery    # audio-reactive Aurora Orrery with a layered nebula art background
 make run-hello            # minimal engine example
 make run-ripple           # adaptive GPU-tessellation example
 make run-atlas-reference  # CPU Atlas four-panel image -> build/atlas-reference.ppm
@@ -217,7 +217,7 @@ This exact code is `demos/ripple/main.cpp`. Register a demo with one line in `CM
 |---|---|---|
 | [`demos/hello`](demos/hello/main.cpp) | `hello_demo` | The minimum: a tumbling cube-in-cube with the ticker, FX off. About 40 lines |
 | [`demos/ripple`](demos/ripple/main.cpp) | `ripple_demo` | The README example above, compiled as a real demo so the docs cannot drift |
-| [`demos/gyroglass`](demos/gyroglass/README.md) | `aurora_orrery` | Standalone silent 3D armillary demo with an aurora-glass material and nebula art backdrop |
+| [`demos/gyroglass`](demos/gyroglass/README.md) | `aurora_orrery` | Standalone audio-reactive 3D armillary demo with an aurora-glass material and nebula art backdrop |
 | [`demos/wireframe`](demos/wireframe/README.md) | `impossible_wireframe` | The flagship: 76 mathematical and procedural objects, GPU material modes, effect recipes, logo show, art background. Uses almost every engine feature, including the golden glimmer orbit clouds ported from uber256-lab |
 | [`demos/infinity`](demos/infinity/README.md) | `hold_infinity` | Native optical scenes 0-15, GPU Atlas studies, Möbius universe, spectral point field and quantum twist lattice |
 | [`demos/atlas`](demos/atlas/README.md) | `atlas_render`, `atlas_advanced` | Standalone CPU reference renderers that write PPM images |

@@ -125,8 +125,9 @@ Mesh3 platonicCompound(float t){
   return B.m;
 }
 
-Mesh3 gyroglassOrrery(float t){
+Mesh3 gyroglassOrrery(float t,float pulse,float bass){
   Builder B;
+  const float beat=std::clamp(pulse,0.f,1.f),low=std::clamp(bass,0.f,1.f);
   // Every animated rate below is an integer multiple of 1/10000 rad/s, so
   // wrapping on this common period avoids both float precision drift and a
   // visible discontinuity when the demo has been running for a long time.
@@ -144,7 +145,7 @@ Mesh3 gyroglassOrrery(float t){
     return orient({radius*wobble*std::cos(a),.74f*radius*std::sin(a),0},orbit);
   };
   constexpr unsigned samples=144;
-  const float radii[3]={1.46f,1.25f,1.08f};
+  const float radii[3]={1.46f*(1.f+.018f*beat),1.25f*(1.f+.012f*beat),1.08f*(1.f+.008f*low)};
   for(int orbit=0;orbit<3;++orbit){
     std::vector<uint32_t> track(samples);
     for(unsigned i=0;i<samples;++i){
@@ -162,7 +163,7 @@ Mesh3 gyroglassOrrery(float t){
   }
   Ico ico=icosahedron();
   std::vector<uint32_t> core;
-  for(V3 p:ico.v)core.push_back(B.add(orient(mul(p,.36f),0)));
+  for(V3 p:ico.v)core.push_back(B.add(orient(mul(p,.36f*(1.f+.16f*beat+.07f*low)),0)));
   for(const auto& f:ico.f){B.edge(core[f[0]],core[f[1]]);B.edge(core[f[1]],core[f[2]]);B.edge(core[f[2]],core[f[0]]);}
   for(int y=-2;y<=2;++y){
     const float lat=float(y)*.34f,ringR=.49f*std::cos(lat),ringY=.49f*std::sin(lat);
@@ -178,7 +179,7 @@ Mesh3 gyroglassOrrery(float t){
   B.edge(B.add(orient({0,-.72f,0},2)),B.add(orient({0,.72f,0},2)));
   for(unsigned satellite=0;satellite<4;++satellite){
     const float a=phase*.38f+float(satellite)*kPi*.5f;
-    const V3 c=pointOnOrbit(a,2,1.46f),radial=pointOnOrbit(a,2,1.26f);
+    const V3 c=pointOnOrbit(a,2,1.46f+.10f*beat+.04f*low),radial=pointOnOrbit(a,2,1.26f);
     B.edge(B.add(radial),B.add(c));
     constexpr float r=.105f;
     const std::array<V3,4> tetra{{{r,r,r},{-r,-r,r},{-r,r,-r},{r,-r,-r}}};

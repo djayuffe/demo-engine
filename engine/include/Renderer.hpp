@@ -110,6 +110,7 @@ public:
   void setC64Layer(bool on) { c64Layer_ = on; }
   bool c64Layer() const { return c64Layer_; }
   void setBeatDrive(const rhythm::Drive& beat) { beat_ = beat; }
+  void setMusicBands(float bass,float mid,float treble) { musicBands_[0]=bass;musicBands_[1]=mid;musicBands_[2]=treble; }
   void setGpuWave(const float wave[4]) { std::copy(wave, wave + 4, gpuWave_); }
   void setGpuEffect(const GpuDeformation& effect) { gpuEffect_ = effect; }
   // Model-space transform applied to the wireframe and travelers before the camera: a row-major 3x3
@@ -161,6 +162,8 @@ private:
   void submitGpuEffect();
   float gpuWave_[4] = {0, 3, 1, 0};
   int uGpuWave_ = -1;
+  int uWireBeatDrive_ = -1, uWireMusicBands_ = -1;
+  float musicBands_[3] = {0.f,0.f,0.f};
   int uMVP_ = -1, uTime_ = -1, uColor_ = -1, uGain_ = -1, uMusicLevel_ = -1, uPostScene_ = -1, uPostTime_ = -1,
       uPostResolution_ = -1, uPostMusic_ = -1, uPostBpm_ = -1, uPostBypass_ = -1, uPostHasLogo_ = -1,
       uPostLogoVis_ = -1, uPostFx_ = -1;

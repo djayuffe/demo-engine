@@ -217,7 +217,7 @@ help:
 	@echo "  run-pulsegrid   Build + launch the native PulseGrid model (scene 73)"
 	@echo "  run-c64-pulsegrid Build + launch the PAL/C64 3D model (scene 74)"
 	@echo "  run-gyroglass     Build + launch the Gyroglass Orrery (scene 75)"
-	@echo "  run-aurora-orrery Build + launch the standalone, silent nebula-art version"
+	@echo "  run-aurora-orrery Build + launch the music-reactive nebula-art version"
 	@echo "  run-hello       Build + launch the minimal hello demo"
 	@echo "  run-ripple      Build + launch the GPU-tessellated ripple demo"
 	@echo "  run-pulse       Build + launch Hold Infinity with the CC0 Pulse track"
