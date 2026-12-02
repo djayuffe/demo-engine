@@ -94,6 +94,12 @@ void main(){
   float c64Line=floor(c64Raster.y);
   float timebase=(hash(vec2(c64Line,floor(uTime*50.)))-.5)*.22;
   c64ActiveUv.x+=timebase/320.;
+  // Raster interrupt scroll: six independently timed character-row bands.
+  // Each register write is quantized to a VIC-II character-clock step (8 px).
+  float band=floor(clamp(c64ActiveUv.y,0.,.999)*6.);
+  float scrollClock=floor(uTime*50.+band*3.);
+  float scrollCells=mod(floor(2.+sin(uTime*.73+band*1.7)*2.+uBeatDrive.x*1.5),8.);
+  c64ActiveUv.x+=scrollCells*8./320.;
   vec2 c64Max=vec2(1.)-1./vec2(320.,200.);
   vec2 c64Sample=(floor(clamp(c64ActiveUv,vec2(0.),c64Max)*vec2(320.,200.))+.5)/vec2(320.,200.);
   vec2 baseUv=uC64>.5?c64Sample:uv;
@@ -317,6 +323,8 @@ void main(){
     if(dot(hdr,hdr)<1e-6)hdr=c64Color(6);
     float activeScreen=step(32.,c64Raster.x)*step(c64Raster.x,352.)*
                        step(36.,c64Raster.y)*step(c64Raster.y,236.);
+    float activePixel=step(0.,c64ActiveUv.x)*step(c64ActiveUv.x,1.)*
+                      step(0.,c64ActiveUv.y)*step(c64ActiveUv.y,1.);
     hdr=mix(c64Color(14),hdr,activeScreen);
 
     // GPU raster bars live in the border just as they did in C64 demos: the
@@ -327,6 +335,30 @@ void main(){
     float rasterBar=pow(max(0.,1.-abs(barPhase-.5)*4.),2.)*(.20+.45*beat+.18*mlev);
     int barIndex=(int(floor(c64Raster.y/6.))+int(floor(uTime*10.)))&7;
     hdr=mix(hdr,c64Color(barPalette[barIndex]),(1.-activeScreen)*rasterBar);
+
+    // Original VIC-II layer: six scanline-synchronized register bands shift
+    // independently in character-clock steps, creating a raster-interrupt
+    // parallax field behind the model. A tiny deterministic beat shimmer recalls
+    // per-cell colour-RAM animation without changing the underlying mesh.
+    float rowBand=floor(logical.y/32.);
+    float shimmer=step(.91,fract(sin(dot(floor(vec2(logical)/8.),vec2(12.9898,78.233)))*43758.5453));
+    int cellInk=shimmer>.5?7:3;
+    float cellGate=activeScreen*activePixel*shimmer*(.15+.20*beat);
+    hdr=mix(hdr,c64Color(cellInk),cellGate);
+
+    // Multiplexed multicolour sprite echoes. Each object is a true 24x21
+    // logical-pixel sprite, repeated at different raster Y positions so one
+    // VIC-II sprite register can be reused after each raster interrupt.
+    float spriteX=fract(uTime*.075)*344.-12.;
+    float spriteY=mod(floor(c64Raster.y),48.);
+    float spriteCol=floor((c64Raster.x-spriteX)/8.);
+    float spriteRow=floor(spriteY/1.5);
+    float inSprite=step(0.,spriteCol)*step(spriteCol,2.)*step(0.,spriteRow)*step(spriteRow,20.);
+    float spriteShape=step(.5,fract(sin(dot(vec2(spriteCol,spriteRow),vec2(12.9898,78.233)))*43758.5453));
+    float spriteCore=step(1.,spriteCol)*step(spriteCol,1.)*step(4.,spriteRow)*step(spriteRow,16.);
+    int spriteColor=spriteCore>.5?1:((int(spriteCol+spriteRow+floor(uTime*8.))&1)==0?10:7);
+    float spriteVisible=inSprite*spriteShape*activeScreen*(.72+.28*beat);
+    hdr=mix(hdr,c64Color(spriteColor),spriteVisible);
 
     // PAL CRT presentation. The beam is brightest through the centre of each
     // raster line and falls off at its edges; alternating line phase produces

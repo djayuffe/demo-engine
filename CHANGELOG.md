@@ -1,5 +1,6 @@
 # Native PulseGrid model — 2026-11-12
 
+- Add original VIC-II demoscene effects to the GPU display layer: six character-clock-stepped raster-scroll bands, animated colour-RAM cells, and raster-multiplexed 24×21 multicolour sprite echoes. Shared beat and music signals drive their timing and energy.
 - Promote the C64 presentation to an independent engine-wide layer: `--c64-layer` applies it to every shared-renderer scene without replacing that scene's 3D wire material, `--no-c64-layer` overrides demo defaults, and X toggles it live. Scene 74 continues to select it automatically.
 - Move the enhanced C64 eye-candy entirely into the GPU post pass: corrected logical-pixel clamping, curved CRT sampling, composite-video luma taps, music/beat-driven VIC-II border raster bars, responsive scanline beams, raster-correct PAL phase, phosphor flare, RGB shadow mask and tube vignette—no per-frame CPU geometry or readback.
 - Verify the layer on Apple M1 Pro at native quality: scene 73 measured 14.037 ms GPU time with the full layer versus 12.221 ms without it, while CPU work stayed at 0.056 ms/frame versus 0.052 ms/frame; the GPU-only eye-candy remained inside a 60 Hz frame budget.
