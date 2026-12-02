@@ -127,7 +127,11 @@ Mesh3 platonicCompound(float t){
 
 Mesh3 gyroglassOrrery(float t){
   Builder B;
-  const float phase=std::fmod(std::max(0.f,t),4096.f);
+  // Every animated rate below is an integer multiple of 1/10000 rad/s, so
+  // wrapping on this common period avoids both float precision drift and a
+  // visible discontinuity when the demo has been running for a long time.
+  constexpr float motionPeriod=2.f*kPi*10000.f;
+  const float phase=std::fmod(std::max(0.f,t),motionPeriod);
   auto orient=[&](V3 p,int orbit){
     const float speed=orbit==0?.31f:orbit==1?-.23f:.17f;
     const float q=phase*speed+float(orbit)*2.0943951f;
