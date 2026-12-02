@@ -152,9 +152,11 @@ keeping post distortion restrained for a crisp silhouette.
 
 The two act targets split the presentation into the full procedural wireframe
 show (`make run-part-1`) and a standalone HiFi VIC-II Engine (`make run-part-2`).
-The dedicated executable runs only the C64 3D reactor, starts with the VIC-II/PAL
-layer on, and updates geometry at the PAL 50 Hz cadence while reusing GPU buffers
-between fields. Run it directly with `make run-vic2-hifi`.
+The dedicated executable runs only the C64 3D reactor, starts silent at 1920×1080
+with the VIC-II/PAL layer on, and updates geometry at the PAL 50 Hz cadence while
+reusing GPU buffers between fields. Its HD output keeps the original 320×200
+logical pixels sharply scaled inside the display. Run it directly with
+`make run-vic2-hifi`.
 
 Press **Left/Right** to change scenes, **P** to pause Atlas motion and **Q** or
 **Escape** to quit. Full Atlas controls and the scene matrix are in

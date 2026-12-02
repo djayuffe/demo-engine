@@ -164,8 +164,9 @@ From the repository root: `make run` (see the [root README](../../README.md#buil
 
 The two-act presentation uses `make run-part-1` for the full wireframe set and
 `make run-part-2` for the standalone HiFi VIC-II Engine. The dedicated executable
-focuses on the C64 3D reactor, starts with the C64 layer enabled and advances its
-model at the PAL field cadence. Use `make run-vic2-hifi` to launch it directly.
+focuses on the C64 3D reactor, starts silently at 1920×1080 with the C64 layer
+enabled and advances its model at the PAL field cadence. The 320×200 source
+raster remains pixel sharp in the HD output. Use `make run-vic2-hifi` to launch it.
 
 ## Tests and CI
 `make test` builds and runs `geometry_tests` (about 8 s). Project targets compile with `-Wall -Wextra -Wpedantic -Werror` (`/W4 /WX` on MSVC). The suite checks:

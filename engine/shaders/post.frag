@@ -346,19 +346,33 @@ void main(){
     float cellGate=activeScreen*activePixel*shimmer*(.15+.20*beat);
     hdr=mix(hdr,c64Color(cellInk),cellGate);
 
-    // Multiplexed multicolour sprite echoes. Each object is a true 24x21
-    // logical-pixel sprite, repeated at different raster Y positions so one
-    // VIC-II sprite register can be reused after each raster interrupt.
-    float spriteX=fract(uTime*.075)*344.-12.;
-    float spriteY=mod(floor(c64Raster.y),48.);
-    float spriteCol=floor((c64Raster.x-spriteX)/8.);
-    float spriteRow=floor(spriteY/1.5);
-    float inSprite=step(0.,spriteCol)*step(spriteCol,2.)*step(0.,spriteRow)*step(spriteRow,20.);
-    float spriteShape=step(.5,fract(sin(dot(vec2(spriteCol,spriteRow),vec2(12.9898,78.233)))*43758.5453));
-    float spriteCore=step(1.,spriteCol)*step(spriteCol,1.)*step(4.,spriteRow)*step(spriteRow,16.);
-    int spriteColor=spriteCore>.5?1:((int(spriteCol+spriteRow+floor(uTime*8.))&1)==0?10:7);
-    float spriteVisible=inSprite*spriteShape*activeScreen*(.72+.28*beat);
-    hdr=mix(hdr,c64Color(spriteColor),spriteVisible);
+    // VIC-II multicolour sprite data: a deterministic 24x21 pixel spacecraft
+    // silhouette with transparent corners, two shared colours and one unique
+    // colour. Doubled X pixels reproduce hardware multicolour mode. Raster
+    // multiplexing reuses the same sprite data at four Y positions per frame.
+    float spriteX=fract(uTime*.055)*368.-24.;
+    float spriteDx=mod(c64Raster.x-spriteX+384.,384.);
+    float spriteCol=floor(spriteDx*.5);
+    float spriteRow=floor(mod(c64Raster.y+floor(uTime*50.)*.18,48.)*.5);
+    float inSprite=step(0.,spriteCol)*step(spriteCol,23.)*step(0.,spriteRow)*step(spriteRow,20.);
+    float rowWidth=0.;
+    if(spriteRow<2.)rowWidth=2.;
+    else if(spriteRow<4.)rowWidth=6.;
+    else if(spriteRow<7.)rowWidth=10.;
+    else if(spriteRow<14.)rowWidth=11.;
+    else if(spriteRow<17.)rowWidth=9.;
+    else if(spriteRow<19.)rowWidth=6.;
+    else rowWidth=2.;
+    float spriteCenter=11.5;
+    float silhouette=step(abs(spriteCol-spriteCenter),rowWidth);
+    float wingNotch=step(7.,spriteRow)*step(spriteRow,14.)*
+                    (step(spriteCol,2.)+step(21.,spriteCol));
+    float engineCut=step(18.,spriteRow)*step(spriteCol,9.)*step(14.,spriteCol);
+    float spriteVisible=inSprite*silhouette*(1.-min(wingNotch+engineCut,1.))*activeScreen;
+    float cockpit=step(abs(spriteCol-spriteCenter),2.)*step(4.,spriteRow)*step(spriteRow,10.);
+    float stripe=step(15.,spriteRow)*step(spriteRow,17.)*step(abs(spriteCol-spriteCenter),5.);
+    int spriteColor=cockpit>.5?3:(stripe>.5?7:10);
+    hdr=mix(hdr,c64Color(spriteColor),spriteVisible*(.70+.30*beat));
 
     // PAL CRT presentation. The beam is brightest through the centre of each
     // raster line and falls off at its edges; alternating line phase produces

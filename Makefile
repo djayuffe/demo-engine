@@ -136,10 +136,10 @@ run-part-1: build
 	$(WIREFRAME) --no-c64-layer
 
 run-part-2: build
-	$(VIC2_HIFI) --quality 1 --no-logo --background-style classic
+	$(VIC2_HIFI) --silent --window 1920x1080 --quality 1 --no-logo --background-style classic
 
 run-vic2-hifi: build
-	$(VIC2_HIFI) --quality 1 --no-logo --background-style classic
+	$(VIC2_HIFI) --silent --window 1920x1080 --quality 1 --no-logo --background-style classic
 
 run-c64-layer: build
 	$(WIREFRAME) --c64-layer
