@@ -125,6 +125,66 @@ Mesh3 platonicCompound(float t){
   return B.m;
 }
 
+Mesh3 gyroglassOrrery(float t){
+  Builder B;
+  const float phase=std::fmod(std::max(0.f,t),4096.f);
+  auto orient=[&](V3 p,int orbit){
+    const float speed=orbit==0?.31f:orbit==1?-.23f:.17f;
+    const float q=phase*speed+float(orbit)*2.0943951f;
+    p=rotZ(p,q*.23f+float(orbit)*.16f);
+    p=rotX(p,(orbit==0?.18f:orbit==1?.82f:-.67f)+.08f*std::sin(phase*.21f+float(orbit)));
+    return rotY(p,q);
+  };
+  auto pointOnOrbit=[&](float a,int orbit,float radius){
+    const float wobble=1.f+.035f*std::sin(3.f*a+phase*.7f+float(orbit));
+    return orient({radius*wobble*std::cos(a),.74f*radius*std::sin(a),0},orbit);
+  };
+  constexpr unsigned samples=144;
+  const float radii[3]={1.46f,1.25f,1.08f};
+  for(int orbit=0;orbit<3;++orbit){
+    std::vector<uint32_t> track(samples);
+    for(unsigned i=0;i<samples;++i){
+      const float a=2.f*kPi*float(i)/float(samples);
+      track[i]=B.add(pointOnOrbit(a,orbit,radii[orbit]));
+      if(i)B.edge(track[i-1],track[i]);
+    }
+    B.edge(track.back(),track.front());
+    for(unsigned mark=0;mark<12;++mark){
+      const float a=2.f*kPi*float(mark)/12.f+phase*(orbit==1?-.23f:orbit==2?.17f:.31f);
+      const V3 inner=pointOnOrbit(a,orbit,radii[orbit]-.035f);
+      const V3 outer=pointOnOrbit(a,orbit,radii[orbit]+(mark%3==0?.13f:.055f));
+      B.edge(B.add(inner),B.add(outer));
+    }
+  }
+  Ico ico=icosahedron();
+  std::vector<uint32_t> core;
+  for(V3 p:ico.v)core.push_back(B.add(orient(mul(p,.36f),0)));
+  for(const auto& f:ico.f){B.edge(core[f[0]],core[f[1]]);B.edge(core[f[1]],core[f[2]]);B.edge(core[f[2]],core[f[0]]);}
+  for(int y=-2;y<=2;++y){
+    const float lat=float(y)*.34f,ringR=.49f*std::cos(lat),ringY=.49f*std::sin(lat);
+    uint32_t first=0,previous=0;
+    for(unsigned i=0;i<48;++i){
+      const float a=2.f*kPi*float(i)/48.f+phase*.22f;
+      const uint32_t id=B.add(orient({ringR*std::cos(a),ringY,ringR*std::sin(a)},1));
+      if(i==0)first=id;else B.edge(previous,id);
+      previous=id;
+    }
+    B.edge(previous,first);
+  }
+  B.edge(B.add(orient({0,-.72f,0},2)),B.add(orient({0,.72f,0},2)));
+  for(unsigned satellite=0;satellite<4;++satellite){
+    const float a=phase*.38f+float(satellite)*kPi*.5f;
+    const V3 c=pointOnOrbit(a,2,1.46f),radial=pointOnOrbit(a,2,1.26f);
+    B.edge(B.add(radial),B.add(c));
+    constexpr float r=.105f;
+    const std::array<V3,4> tetra{{{r,r,r},{-r,-r,r},{-r,r,-r},{r,-r,-r}}};
+    std::array<uint32_t,4> ids{};
+    for(size_t i=0;i<tetra.size();++i)ids[i]=B.add(add3(c,orient(tetra[i],int(satellite))));
+    for(size_t i=0;i<4;++i)for(size_t j=i+1;j<4;++j)B.edge(ids[i],ids[j]);
+  }
+  return B.m;
+}
+
 Mesh3 goldenOrbit(OrbitMap kind,float t,float yaw,unsigned n){
   n=std::clamp(n,1000u,40000u);
   const bool dj=kind==OrbitMap::DeJong;

@@ -14,6 +14,7 @@
 #   make run-black-hole # launch the fractal black-hole ray field
 #   make run-hyperfractal # launch the 4D quantum hyperfractal
 #   make run-pulsegrid # launch the native PulseGrid wireframe model
+#   make run-gyroglass # launch the animated Gyroglass Orrery (scene 75)
 #   make run-silicon# the wireframe demo with Silicon Dancer by Drozerix
 #   make run-hello  # build + launch the minimal hello demo
 #   make run-ripple # build + launch the GPU-tessellated ripple demo
@@ -56,7 +57,7 @@ CMAKE_FLAGS := -DCMAKE_BUILD_TYPE=$(TYPE) -DIW_BUILD_TESTS=ON $(CMAKE_EXTRA)
 # the build-type / generator case.)
 STAMP := $(BUILD_DIR)/.stamp
 
-.PHONY: all configure build test run run-part-1 run-part-2 run-vic2-hifi run-atlas run-aviation run-mobius run-quantum run-black-hole run-hyperfractal run-atlas-reference run-atlas-advanced run-wireframe run-c64-layer run-pulsegrid run-c64-pulsegrid run-silicon run-hello run-ripple run-pulse clean reconfigure diag help stamp
+.PHONY: all configure build test run run-part-1 run-part-2 run-vic2-hifi run-atlas run-aviation run-mobius run-quantum run-black-hole run-hyperfractal run-atlas-reference run-atlas-advanced run-wireframe run-c64-layer run-pulsegrid run-c64-pulsegrid run-gyroglass run-silicon run-hello run-ripple run-pulse clean reconfigure diag help stamp
 
 all: build
 
@@ -150,6 +151,9 @@ run-pulsegrid: build
 run-c64-pulsegrid: build
 	$(WIREFRAME) --scene 74
 
+run-gyroglass: build
+	$(WIREFRAME) --scene 75
+
 run-silicon: build
 	$(BIN) --music demos/wireframe/assets/music/drozerix_-_silicon_dancer.mod
 
@@ -208,6 +212,7 @@ help:
 	@echo "  run-c64-layer   Build + launch every wireframe scene through the C64 layer"
 	@echo "  run-pulsegrid   Build + launch the native PulseGrid model (scene 73)"
 	@echo "  run-c64-pulsegrid Build + launch the PAL/C64 3D model (scene 74)"
+	@echo "  run-gyroglass     Build + launch the Gyroglass Orrery (scene 75)"
 	@echo "  run-hello       Build + launch the minimal hello demo"
 	@echo "  run-ripple      Build + launch the GPU-tessellated ripple demo"
 	@echo "  run-pulse       Build + launch Hold Infinity with the CC0 Pulse track"

@@ -1,5 +1,7 @@
 # Native PulseGrid model — 2026-11-12
 
+- Add scene 75, Gyroglass Orrery: an articulated 3D armillary with three counter-rotating elliptical bands, calibration ticks, a suspended faceted lens and orbiting tetrahedral crystals. A new GPU aurora-glass wire material adds spectral banding, calibration glints and travelling light packets; `make run-gyroglass` launches it directly.
+
 - Split the presentation into two explicit acts: Part 1 launches the full wireframe show; Part 2 launches scene 74 as a dedicated C64/VIC-II/PAL showcase at native quality, with logo cards off and the classic blue display background.
 - Give Part 2 its own `vic2_hifi` executable and HiFi VIC-II Engine driver. It contains only the dedicated C64 reactor, defaults to the global VIC-II/PAL layer, advances geometry at 50 Hz and reuses immutable meshes/GPU buffers between fields.
 - Make the dedicated VIC-II engine silent by default in its launcher and present it at 1920×1080 while preserving the sharp 320×200 logical screen. Replace hash-noise pseudo-sprites with a deterministic hardware-sized 24×21 multicolour spacecraft silhouette, shared VIC-II sprite colours and four raster-multiplexed copies.

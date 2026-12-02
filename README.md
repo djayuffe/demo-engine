@@ -125,6 +125,7 @@ make run-part-2           # act two: standalone HiFi VIC-II Engine
 make run-vic2-hifi        # standalone HiFi VIC-II Engine
 make run-pulsegrid        # supplied PulseGrid composition, native wireframe scene 73
 make run-c64-pulsegrid    # 320x200 PAL/C64 3D voxel version, scene 74
+make run-gyroglass        # animated armillary model + aurora-glass GPU material, scene 75
 make run-hello            # minimal engine example
 make run-ripple           # adaptive GPU-tessellation example
 make run-atlas-reference  # CPU Atlas four-panel image -> build/atlas-reference.ppm
@@ -140,6 +141,7 @@ Any live Atlas scene can be selected directly:
 ./build/hold_infinity --infinity-scene 21 --atlas-reduced-motion
 ./build/impossible_wireframe --scene 73       # native PulseGrid model
 ./build/impossible_wireframe --scene 74       # C64 16-colour 3D version
+./build/impossible_wireframe --scene 75       # Gyroglass Orrery, counter-rotating 3D armillary
 ./build/impossible_wireframe --c64-layer      # apply C64 presentation to every scene; X toggles live
 ./build/impossible_wireframe --scene 74 --c64-layer --quality 1 --no-logo --background-style classic
 ```
@@ -214,7 +216,7 @@ This exact code is `demos/ripple/main.cpp`. Register a demo with one line in `CM
 |---|---|---|
 | [`demos/hello`](demos/hello/main.cpp) | `hello_demo` | The minimum: a tumbling cube-in-cube with the ticker, FX off. About 40 lines |
 | [`demos/ripple`](demos/ripple/main.cpp) | `ripple_demo` | The README example above, compiled as a real demo so the docs cannot drift |
-| [`demos/wireframe`](demos/wireframe/README.md) | `impossible_wireframe` | The flagship: 57 mathematical objects, effect recipes, logo show, art background. Uses almost every engine feature, including the golden glimmer orbit clouds ported from uber256-lab |
+| [`demos/wireframe`](demos/wireframe/README.md) | `impossible_wireframe` | The flagship: 76 mathematical and procedural objects, GPU material modes, effect recipes, logo show, art background. Uses almost every engine feature, including the golden glimmer orbit clouds ported from uber256-lab |
 | [`demos/infinity`](demos/infinity/README.md) | `hold_infinity` | Native optical scenes 0-15, GPU Atlas studies, Möbius universe, spectral point field and quantum twist lattice |
 | [`demos/atlas`](demos/atlas/README.md) | `atlas_render`, `atlas_advanced` | Standalone CPU reference renderers that write PPM images |
 

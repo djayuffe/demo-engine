@@ -47,7 +47,7 @@ public:
   }
   std::string usage() const override {
     return "  --cpu-effects   Use CPU deformation reference path\n"
-           "  --scene N       Start on scene N in manual mode (0-74; Space returns to auto)\n"
+           "  --scene N       Start on scene N in manual mode (0-75; Space returns to auto)\n"
            "  --recipe N      Start in recipe mode with curated recipe N (0-37)\n"
            "Keys: Left/Right cycle scenes, Space back to auto, R recipe mode,\n"
            "      Up/Down cycle recipe, P re-roll mutation,\n"
@@ -188,9 +188,17 @@ public:
       out.fxAmount = .12f;
       out.wireStyle = scene == 74 ? 3 : 2;
     }
+    if (scene == 75) {
+      // Preserve the model's articulated rings and apply the aurora-glass
+      // material entirely in the GPU wire fragment shader.
+      out.wireStyle = 4;
+      out.travelers = false;
+      out.fxAmount = .42f;
+    }
     out.scale =
         1.f + .11f * std::sin(float(f.effectTime) * .41f + float(scene) * .37f) + .07f * f.sync.pulse; // breathing size cycle
     out.lineWidth = 1.f + f.sync.pulse;
+    if (scene == 75) out.lineWidth = 1.25f + .35f * f.sync.pulse;
     if (scene == 74) out.lineWidth *= 2.15f; // one readable VIC-II logical pixel after 320x200 sampling
     {   // scene flow: exit rush toward the camera, entry grow-in from 80% and a thicker stroke on the downbeat
       const transition::Cut cut = transition::at(f.sync.barIndex, f.sync.barPhase, 2, manual_ < 0, f.time - sceneChangedAt_,

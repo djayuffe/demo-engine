@@ -97,6 +97,21 @@ void main(){
     FragColor=vec4(color*uGain*4.80*edge*(.72+.28*vDepth)*raster,1.0);
     return;
   }
+  if(uStyle==4){
+    // Aurora glass: cool spectral bands, warm calibration ticks and sharp
+    // travelling glints evaluated per fragment on the GPU.
+    float field=dot(p,normalize(vec3(.74,.42,.53)))*2.1+length(p.xz)*1.7-uTime*.34;
+    float band=.5+.5*cos(field*2.4);
+    vec3 deep=vec3(.055,.19,.62),cyan=vec3(.14,.92,1.0),violet=vec3(.62,.22,1.0);
+    vec3 color=mix(mix(deep,cyan,smoothstep(.18,.82,band)),violet,smoothstep(.70,.98,band)*.62);
+    float calibration=pow(max(0.,cos(field*7.0-uTime*.8)),20.);
+    float pulse=.76+.24*sin(uTime*1.8+length(p)*3.);
+    float pk=packet(clamp(gAlong,0.,1.),gEdge,uTime,music);
+    color=mix(color,vec3(1.,.63,.24),calibration*.72);
+    color+=vec3(.72,.92,1.)*pk*.9*vDepth;
+    FragColor=vec4(color*uGain*3.1*edge*pulse*(.72+.28*vDepth),1.0);
+    return;
+  }
 
   float wirePhase=dot(p,vec3(.19,.37,.53))*1.75+length(p.xy)*.23+uTime*.135;
   vec3 wireCycle=palette(wirePhase+music*.12);

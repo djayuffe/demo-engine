@@ -2,7 +2,7 @@
 
 ![Impossible Wireframe: 600-cell over the UBER logo](docs/screenshots/1-logo-hold-600cell.jpg)
 
-**A real-time wireframe demoscene in C++20 and OpenGL 4.1 Core** for macOS, Linux and Windows. It renders 75 mathematically unusual and supplied-reference objects, from exact 4D polychora to minimal surfaces, strange attractors, procedurally discovered shapes and two native PulseGrid models. A CPU/GPU effect engine warps them, an HDR post pass composites them over a timed logo show and a procedural art background, and tracker or PCM music drives the motion.
+**A real-time wireframe demoscene in C++20 and OpenGL 4.1 Core** for macOS, Linux and Windows. It renders 76 mathematically unusual and supplied-reference objects, from exact 4D polychora to minimal surfaces, strange attractors, procedurally discovered shapes, two native PulseGrid models and the articulated Gyroglass Orrery. A CPU/GPU effect engine warps them, an HDR post pass composites them over a timed logo show and a procedural art background, and tracker or PCM music drives the motion.
 
 Copyright (c) 2026 Ulf Bertilsson. MIT licensed except for the supplied-source boundaries recorded in [LICENSES.md](../../LICENSES.md). Demo version: **v5.2** (the demo's v4.x history is in the original repository).
 Topics: `wireframe` `demoscene` `opengl` `glfw` `cpp20` `4d-geometry` `procedural-geometry` `shaders` `libopenmpt` `tracker-music` `creative-coding` `macos`
@@ -24,7 +24,7 @@ The window opens on the logo show; press Right to step through scenes, T to togg
 ## Feature guide
 Each feature below is a separate, independently degradable layer. If a shader fails to compile or the logo pack is missing, the app drops that layer instead of crashing.
 
-### 1. Scenes: 75 wireframe objects
+### 1. Scenes: 76 wireframe objects
 | Ids | Family | What it is |
 |---|---|---|
 | 0, 1, 9 | 4D polychora | Exact 600-cell projection, exact 600-cell face-plane slice, and the dual-derived 120-cell projection, all rotated in 4D and projected to 3D |
@@ -42,8 +42,9 @@ Each feature below is a separate, independently degradable layer. If a shader fa
 | 67-72 | **Curved and conflicting worlds** | Hyperbolic city, spherical universe, geodesic lightning, time-dilation cathedral, discrete-space crystal and conflict geometry |
 | 73 | **PulseGrid Reactor** | Original standalone 3D reactor with a rounded chassis, sculpted counter-rotating core, six coiled power buses, orbital gimbals, floor waves and heartbeat rail; evolved from the supplied PurpleTwilight-attributed composition; [source record](SOURCE_PULSEGRID.md) |
 | 74 | **C64 PulseGrid 3D** | PAL 50 Hz block reactor with a voxel core, eight-sided coils and extruded C64 pixel lettering; the GPU VIC-II/CRT layer adds a Colodore-style palette, luma-aware matching, separate luma/chroma blur, hard 320×200 sampling, six raster-scroll bands, animated colour RAM, multiplexed multicolour sprites, curved tube, line jitter, dot crawl, raster bars, shaped scanlines, PAL phase, phosphor flare and shadow mask |
+| 75 | **Gyroglass Orrery** | Three independently counter-rotating elliptical armillary bands, calibrated tick marks, a suspended triangulated lens and four orbiting tetrahedral crystals. Its GPU aurora-glass material blends deep blue, cyan and violet bands with warm instrument glints and moving light packets |
 
-Expensive scenes are cached and rebuilt only at their own update rate (for example the 600-cell at 60 Hz, the discovered object at 1/8 Hz), not at the display refresh. `data/object_catalog.csv` records provenance for every object. Select a scene with Left/Right or `--scene N`; Space returns to automatic beat and bar sequencing.
+Expensive scenes are cached and rebuilt only at their own update rate (for example the 600-cell at 60 Hz, the discovered object at 1/8 Hz), not at the display refresh. `data/object_catalog.csv` records provenance for every object. Select a scene with Left/Right or `--scene N`; Space returns to automatic beat and bar sequencing. Launch the new scene directly with `make run-gyroglass`.
 
 ### 2. Effect engine: 93 warpers, 38 recipes, mutation
 A CPU vertex-warper system reshapes the active mesh every frame.
@@ -144,7 +145,7 @@ SDL2 and libopenmpt play the default soundtrack, *Stars* by cs127 (CC BY 4.0, se
 ### Command line
 | Option | Meaning |
 |---|---|
-| `--scene N` | Start on scene N (0-74) in manual mode |
+| `--scene N` | Start on scene N (0-75) in manual mode |
 | `--recipe N` | Start in recipe mode with curated recipe N (0-37) |
 | `--bpm N` | Tempo; default is the module's own tempo (Stars: 125), else 132. Also syncs the post-pass beat pulse |
 | `--music PATH` | Play a tracker module or wav |
@@ -171,7 +172,7 @@ raster remains pixel sharp in the HD output. Use `make run-vic2-hifi` to launch 
 ## Tests and CI
 `make test` builds and runs `geometry_tests` (about 8 s). Project targets compile with `-Wall -Wextra -Wpedantic -Werror` (`/W4 /WX` on MSVC). The suite checks:
 - canonical V/E/F counts for the tesseract, 16-cell, 24-cell and 600-cell, and V/E for the 120-cell;
-- every procedural family and all 75 scenes for finite vertices, valid indices, no self or duplicate edges;
+- every procedural family and all 76 scenes for finite vertices, valid indices, no self or duplicate edges;
 - every effect recipe (scenes 0, 1, 2, 5, 11, 26 and every 8th, times all recipes) for mesh validity;
 - timeline beat and bar math, the `--window` parser, the scroller code strip and shader conventions.
 
