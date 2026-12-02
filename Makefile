@@ -44,6 +44,7 @@ HELLO       := $(BUILD_DIR)/hello_demo
 RIPPLE      := $(BUILD_DIR)/ripple_demo
 ATLAS_RENDER := $(BUILD_DIR)/demos/atlas/atlas_render
 ATLAS_ADVANCED := $(BUILD_DIR)/demos/atlas/atlas_advanced
+AURORA_ORRERY := $(BUILD_DIR)/aurora_orrery
 
 # Common CMake flags. -DIW_BUILD_TESTS=ON is explicit so a user who disables
 # tests has to do so deliberately. CMAKE_EXTRA is appended last so it can
@@ -57,7 +58,7 @@ CMAKE_FLAGS := -DCMAKE_BUILD_TYPE=$(TYPE) -DIW_BUILD_TESTS=ON $(CMAKE_EXTRA)
 # the build-type / generator case.)
 STAMP := $(BUILD_DIR)/.stamp
 
-.PHONY: all configure build test run run-part-1 run-part-2 run-vic2-hifi run-atlas run-aviation run-mobius run-quantum run-black-hole run-hyperfractal run-atlas-reference run-atlas-advanced run-wireframe run-c64-layer run-pulsegrid run-c64-pulsegrid run-gyroglass run-silicon run-hello run-ripple run-pulse clean reconfigure diag help stamp
+.PHONY: all configure build test run run-part-1 run-part-2 run-vic2-hifi run-atlas run-aviation run-mobius run-quantum run-black-hole run-hyperfractal run-atlas-reference run-atlas-advanced run-wireframe run-c64-layer run-pulsegrid run-c64-pulsegrid run-gyroglass run-aurora-orrery run-silicon run-hello run-ripple run-pulse clean reconfigure diag help stamp
 
 all: build
 
@@ -154,6 +155,9 @@ run-c64-pulsegrid: build
 run-gyroglass: build
 	$(WIREFRAME) --scene 75
 
+run-aurora-orrery: build
+	$(AURORA_ORRERY) --silent --no-logo --background-style nebula --quality 1 --bg-parallax 2.2
+
 run-silicon: build
 	$(BIN) --music demos/wireframe/assets/music/drozerix_-_silicon_dancer.mod
 
@@ -213,6 +217,7 @@ help:
 	@echo "  run-pulsegrid   Build + launch the native PulseGrid model (scene 73)"
 	@echo "  run-c64-pulsegrid Build + launch the PAL/C64 3D model (scene 74)"
 	@echo "  run-gyroglass     Build + launch the Gyroglass Orrery (scene 75)"
+	@echo "  run-aurora-orrery Build + launch the standalone, silent nebula-art version"
 	@echo "  run-hello       Build + launch the minimal hello demo"
 	@echo "  run-ripple      Build + launch the GPU-tessellated ripple demo"
 	@echo "  run-pulse       Build + launch Hold Infinity with the CC0 Pulse track"

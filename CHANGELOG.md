@@ -1,5 +1,7 @@
 # Native PulseGrid model — 2026-11-12
 
+- Give Gyroglass its own `aurora_orrery` executable and a silent, full-resolution launch preset with a layered nebula backdrop, camera orbit controls and an art-directed aurora-glass material.
+
 - Add scene 75, Gyroglass Orrery: an articulated 3D armillary with three counter-rotating elliptical bands, calibration ticks, a suspended faceted lens and orbiting tetrahedral crystals. A new GPU aurora-glass wire material adds spectral banding, calibration glints and travelling light packets; `make run-gyroglass` launches it directly.
 
 - Split the presentation into two explicit acts: Part 1 launches the full wireframe show; Part 2 launches scene 74 as a dedicated C64/VIC-II/PAL showcase at native quality, with logo cards off and the classic blue display background.
