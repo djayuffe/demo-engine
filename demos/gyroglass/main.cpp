@@ -1,4 +1,4 @@
-// Aurora Orrery: a silent, standalone presentation of the Gyroglass model.
+// Aurora Orrery: a standalone, music-reactive presentation of the Gyroglass model.
 #include "Engine.hpp"
 #include "MusicCatalog.hpp"
 #include "ShowpieceGeometry.hpp"
@@ -35,12 +35,14 @@ public:
     if (input.pressed(de::Key::R)) orbit_ = 0.f;
     if (input.pressed(de::Key::Q)) return false;
 
-    // Rebuild at the model's 24 Hz cadence and share the immutable mesh with
-    // the engine so unchanged frames do not upload the same vertices again.
-    const uint64_t tick = uint64_t(std::floor(std::max(0.0, f.effectTime) * 24.0));
+    // The Orrery has a compact mesh, so update its articulated rings at 60 Hz
+    // for smooth motion. The renderer reuses the immutable GPU buffer between
+    // updates and applies the beat ripple in its tessellation shader.
+    constexpr double updateHz=60.0;
+    const uint64_t tick = uint64_t(std::floor(std::max(0.0, f.effectTime) * updateHz));
     if (!mesh_ || tick != tick_) {
       const float bass=f.music.active?f.music.bass:0.f;
-      mesh_ = std::make_shared<Mesh3>(geo::gyroglassOrrery(float(tick) / 24.f,f.beat.pulse,bass));
+      mesh_ = std::make_shared<Mesh3>(geo::gyroglassOrrery(float(tick) / float(updateHz),f.beat.pulse,bass));
       tick_ = tick;
     }
     out.retainedMesh = mesh_;
@@ -48,7 +50,6 @@ public:
     out.sceneIndex = 75;
     out.scale = 1.08f + .035f * f.sync.pulse;
     out.lineWidth = 1.55f + .4f * f.sync.pulse;
-    out.fxAmount = .78f;
     out.wireStyle = 4;
     out.travelers = false;
     // Low-amplitude GPU ribbon deformation swells on detected attacks while

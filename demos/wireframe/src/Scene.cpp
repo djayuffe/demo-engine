@@ -85,7 +85,7 @@ constexpr std::array<SceneInfo, 76> S{
      {72, "Conflict geometry", true, 12, "contours of f1-f2 for two disagreeing implicit worlds"},
      {73, "PulseGrid Reactor", true, 25, "Original 3D reactor model evolved from the supplied PulseGrid composition"},
      {74, "C64 PulseGrid 3D", true, 50, "PAL 50 Hz voxel reactor with PETSCII geometry and the C64 16-colour palette"},
-     {75, "Gyroglass Orrery", true, 24, "counter-rotating armillary bands, calibration ticks, suspended lens and orbital crystals"}}};
+     {75, "Gyroglass Orrery", true, 60, "counter-rotating armillary bands, calibration ticks, suspended lens and orbital crystals"}}};
 }
 SceneSystem::SceneSystem() : c600_(geo::cell600()), c120_(geo::cell120Vertices()) {}
 const SceneInfo& SceneSystem::info(int id) const {

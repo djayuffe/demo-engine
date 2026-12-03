@@ -1,6 +1,6 @@
 # Aurora Orrery
 
-Aurora Orrery is the standalone presentation of the Gyroglass armillary model. Three counter-rotating elliptical bands, a faceted suspended lens, calibration marks and four orbital crystals are animated as one instrument. The wire material is shaded on the GPU with moving cyan, violet and amber spectral bands, and the GPU ribbon deformation responds to beat attacks. Audio bass, mid and treble bands drive the core, glints and spectral motion.
+Aurora Orrery is the standalone presentation of the Gyroglass armillary model. Three counter-rotating elliptical bands, a faceted suspended lens, calibration marks and four orbital crystals are animated as one instrument at 60 Hz. The wire material is shaded on the GPU with moving cyan, violet and amber spectral bands, and the GPU ribbon deformation responds to beat attacks. Audio bass, mid and treble bands drive the core, glints and spectral motion.
 
 The launcher pairs the model with the engine's nebula art pass, full-resolution HDR, parallax, bloom and glass finish:
 
