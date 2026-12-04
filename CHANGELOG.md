@@ -2,6 +2,7 @@
 
 - Give Gyroglass its own `aurora_orrery` executable and a full-resolution launch preset with a layered nebula backdrop, camera orbit controls and an art-directed aurora-glass material.
 - Add the bundled eight-track playlist to Aurora Orrery, default to the CC0 Wireframe Pulse track and include dynamic track credits. Feed hybrid beat attacks and bass/mid/treble analysis into the articulated geometry, a Metal-friendly GPU ribbon deformation, and the aurora-glass wire shader.
+- Ensure `make run-aurora-orrery` plays the default soundtrack and uses hybrid audio/clock beat detection instead of forcing silent mode.
 - Smooth Orrery ring motion to 60 Hz and remove duplicate post-FX attenuation so the nebula, bloom and glass finish reach their configured strength.
 
 - Add scene 75, Gyroglass Orrery: an articulated 3D armillary with three counter-rotating elliptical bands, calibration ticks, a suspended faceted lens and orbiting tetrahedral crystals. A new GPU aurora-glass wire material adds spectral banding, calibration glints and travelling light packets; `make run-gyroglass` launches it directly.

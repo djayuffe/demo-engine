@@ -156,7 +156,7 @@ run-gyroglass: build
 	$(WIREFRAME) --scene 75
 
 run-aurora-orrery: build
-	$(AURORA_ORRERY) --silent --no-logo --background-style nebula --quality 1 --bg-parallax 2.2
+	$(AURORA_ORRERY) --no-logo --background-style nebula --quality 1 --bg-parallax 2.2 --beat-source hybrid
 
 run-silicon: build
 	$(BIN) --music demos/wireframe/assets/music/drozerix_-_silicon_dancer.mod
