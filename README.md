@@ -126,6 +126,8 @@ make run-vic2-hifi        # standalone HiFi VIC-II Engine
 make run-pulsegrid        # supplied PulseGrid composition, native wireframe scene 73
 make run-c64-pulsegrid    # 320x200 PAL/C64 3D voxel version, scene 74
 make run-gyroglass        # animated armillary model + aurora-glass GPU material, scene 75
+make run-gyroglass-prism  # scene 75 with the beat-reactive Spectral Prism material
+make run-gyroglass-photon # scene 75 with the Photon Lens and HDR annular lensing
 make run-aurora-orrery    # audio-reactive Aurora Orrery with a layered nebula art background
 make run-hello            # minimal engine example
 make run-ripple           # adaptive GPU-tessellation example
@@ -143,6 +145,8 @@ Any live Atlas scene can be selected directly:
 ./build/impossible_wireframe --scene 73       # native PulseGrid model
 ./build/impossible_wireframe --scene 74       # C64 16-colour 3D version
 ./build/impossible_wireframe --scene 75       # Gyroglass Orrery, counter-rotating 3D armillary
+./build/impossible_wireframe --scene 75 --orrery-mode prism  # Spectral Prism
+./build/impossible_wireframe --scene 75 --orrery-mode photon # Photon Lens
 ./build/impossible_wireframe --c64-layer      # apply C64 presentation to every scene; X toggles live
 ./build/impossible_wireframe --scene 74 --c64-layer --quality 1 --no-logo --background-style classic
 ```

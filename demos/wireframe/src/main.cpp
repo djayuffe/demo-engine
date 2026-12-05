@@ -30,6 +30,21 @@ public:
   }
   bool parseArg(const std::string& arg, int& i, int argc, char** argv) override {
     if (arg == "--cpu-effects") { cpuEffects_ = true; return true; }
+    if (arg == "--orrery-mode") {
+      if (i + 1 >= argc) {
+        std::fprintf(stderr, "--orrery-mode requires aurora, prism or photon\n");
+        std::exit(2);
+      }
+      const std::string mode = argv[++i];
+      if (mode == "aurora") gyroglassMode_ = 0;
+      else if (mode == "prism") gyroglassMode_ = 1;
+      else if (mode == "photon") gyroglassMode_ = 2;
+      else {
+        std::fprintf(stderr, "--orrery-mode must be aurora, prism or photon (got %s)\n", mode.c_str());
+        std::exit(2);
+      }
+      return true;
+    }
     if (arg == "--scene" && i + 1 < argc) {
       manual_ = std::atoi(argv[++i]);
       return true;
@@ -48,9 +63,11 @@ public:
   std::string usage() const override {
     return "  --cpu-effects   Use CPU deformation reference path\n"
            "  --scene N       Start on scene N in manual mode (0-75; Space returns to auto)\n"
+           "  --orrery-mode M Scene 75 material: aurora|prism|photon (default aurora)\n"
            "  --recipe N      Start in recipe mode with curated recipe N (0-37)\n"
            "Keys: Left/Right cycle scenes, Space back to auto, R recipe mode,\n"
            "      Up/Down cycle recipe, P re-roll mutation,\n"
+           "      6/7 cycle the scene-75 Orrery materials forward/backward\n"
            "      N noncommutative camera, Y temporal-refraction sphere, M memory layer,\n"
            "      1-5 chromatic gravity / prediction failure / colorless matter / specular mutation / negative reflection\n";
   }
@@ -64,6 +81,8 @@ public:
   bool update(const de::FrameInfo& f, const de::Input& in, de::Frame& out) override {
     const int n = scenes_.count();
     const int autoScene = int(f.sync.barIndex / 2) % n;
+    if (in.pressed(de::Key::Num6)) gyroglassMode_ = (gyroglassMode_ + 1) % 3;
+    if (in.pressed(de::Key::Num7)) gyroglassMode_ = (gyroglassMode_ + 2) % 3;
     // Normalise the current scene before applying the delta so Left on scene 0 wraps to the last one.
     const int cur = manual_ < 0 ? autoScene : ((manual_ % n) + n) % n;
     for (auto [key, flag, name] : {std::tuple{de::Key::N, &forceShear_, "noncommutative camera"},
@@ -189,9 +208,9 @@ public:
       out.wireStyle = scene == 74 ? 3 : 2;
     }
     if (scene == 75) {
-      // Preserve the model's articulated rings and apply the aurora-glass
-      // material entirely in the GPU wire fragment shader.
-      out.wireStyle = 4;
+      // Geometry remains shared while the selected material is evaluated in
+      // the GPU wire and HDR post shaders.
+      out.wireStyle = 4 + gyroglassMode_;
       out.travelers = false;
       out.fxAmount = .42f;
     }
@@ -216,11 +235,16 @@ public:
     if (scene == 73 || scene == 74) out.scale *= 1.35f;
     auto& si = scenes_.info(scene);
     out.ticker = describeScene(scene, si.name, si.provenance, recipeName, f.bpm, creditFor(f.musicPath));
+    if (scene == 75) {
+      static constexpr const char* materials[] = {"AURORA GLASS", "SPECTRAL PRISM", "PHOTON LENS"};
+      out.ticker += std::string(" / ") + materials[gyroglassMode_];
+    }
     return true;
   }
 
 private:
   SceneSystem scenes_;
+  int gyroglassMode_ = 0;
   uint64_t seed_ = 0x49574f424a454354ull;
   int manual_ = -1, lastScene_ = -1;
   double sceneChangedAt_ = -100.0;

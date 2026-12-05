@@ -155,6 +155,12 @@ run-c64-pulsegrid: build
 run-gyroglass: build
 	$(WIREFRAME) --scene 75
 
+run-gyroglass-prism: build
+	$(WIREFRAME) --scene 75 --orrery-mode prism
+
+run-gyroglass-photon: build
+	$(WIREFRAME) --scene 75 --orrery-mode photon
+
 run-aurora-orrery: build
 	$(AURORA_ORRERY) --no-logo --background-style nebula --quality 1 --bg-parallax 2.2 --beat-source hybrid
 
@@ -217,6 +223,8 @@ help:
 	@echo "  run-pulsegrid   Build + launch the native PulseGrid model (scene 73)"
 	@echo "  run-c64-pulsegrid Build + launch the PAL/C64 3D model (scene 74)"
 	@echo "  run-gyroglass     Build + launch the Gyroglass Orrery (scene 75)"
+	@echo "  run-gyroglass-prism Launch scene 75 with the Spectral Prism material"
+	@echo "  run-gyroglass-photon Launch scene 75 with the Photon Lens material"
 	@echo "  run-aurora-orrery Build + launch the music-reactive nebula-art version"
 	@echo "  run-hello       Build + launch the minimal hello demo"
 	@echo "  run-ripple      Build + launch the GPU-tessellated ripple demo"
