@@ -160,11 +160,54 @@ Mesh3 gyroglassOrrery(float t,float pulse,float bass){
       const V3 outer=pointOnOrbit(a,orbit,radii[orbit]+(mark%3==0?.13f:.055f));
       B.edge(B.add(inner),B.add(outer));
     }
+    // Fine graduation marks make each orbit read as calibrated hardware.
+    // Major marks above remain longer so the scale has a clear hierarchy.
+    for(unsigned mark=0;mark<36;++mark){
+      if(mark%3==0)continue;
+      const float a=2.f*kPi*float(mark)/36.f+phase*(orbit==1?-.23f:orbit==2?.17f:.31f);
+      B.edge(B.add(pointOnOrbit(a,orbit,radii[orbit]-.018f)),
+             B.add(pointOnOrbit(a,orbit,radii[orbit]+.032f)));
+    }
+  }
+  // The suspended lens is a true three-axis gimbal: three orthogonal great
+  // circles complement the latitude cage and reveal its rotation in depth.
+  for(int axis=0;axis<3;++axis){
+    std::vector<uint32_t> meridian(72);
+    const float radius=.535f-float(axis)*.025f;
+    for(unsigned i=0;i<meridian.size();++i){
+      const float a=2.f*kPi*float(i)/float(meridian.size());
+      V3 p{radius*std::cos(a),radius*std::sin(a),0.f};
+      if(axis==1)p={radius*std::cos(a),0.f,radius*std::sin(a)};
+      if(axis==2)p={0.f,radius*std::cos(a),radius*std::sin(a)};
+      meridian[i]=B.add(orient(p,axis));
+      if(i)B.edge(meridian[i-1],meridian[i]);
+    }
+    B.edge(meridian.back(),meridian.front());
+  }
+  // Six slim struts lock the three counter-rotating bands into a visible
+  // armillary frame. Paired diagonals turn the supports into triangulated
+  // trusses, leaving the central lens unobstructed.
+  for(unsigned bay=0;bay<3;++bay){
+    const float a=2.f*kPi*float(bay)/3.f+phase*.11f;
+    const V3 outer=pointOnOrbit(a,0,radii[0]-.03f);
+    const V3 middle=pointOnOrbit(a+.12f,1,radii[1]-.03f);
+    const V3 inner=pointOnOrbit(a-.10f,2,radii[2]-.03f);
+    B.edge(B.add(outer),B.add(middle));
+    B.edge(B.add(middle),B.add(inner));
+    B.edge(B.add(outer),B.add(inner));
+    const V3 brace=pointOnOrbit(a+kPi/6.f,1,radii[1]+.025f);
+    B.edge(B.add(middle),B.add(brace));
   }
   Ico ico=icosahedron();
   std::vector<uint32_t> core;
   for(V3 p:ico.v)core.push_back(B.add(orient(mul(p,.36f*(1.f+.16f*beat+.07f*low)),0)));
   for(const auto& f:ico.f){B.edge(core[f[0]],core[f[1]]);B.edge(core[f[1]],core[f[2]]);B.edge(core[f[2]],core[f[0]]);}
+  // A second cut crystal floats inside the main lens. Its counter-rotation
+  // creates a clear focal point and keeps the central cage from reading as an
+  // empty armillary shell.
+  std::vector<uint32_t> focal;
+  for(V3 p:ico.v)focal.push_back(B.add(orient(mul(p,.145f*(1.f+.10f*beat)),2)));
+  for(const auto& f:ico.f){B.edge(focal[f[0]],focal[f[1]]);B.edge(focal[f[1]],focal[f[2]]);B.edge(focal[f[2]],focal[f[0]]);}
   for(int y=-2;y<=2;++y){
     const float lat=float(y)*.34f,ringR=.49f*std::cos(lat),ringY=.49f*std::sin(lat);
     uint32_t first=0,previous=0;

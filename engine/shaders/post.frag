@@ -28,6 +28,9 @@ uniform float uGold;
 // warps and transition smears that would destroy deliberate model silhouettes.
 uniform float uClean;
 uniform float uC64;
+// Dedicated optical response for the GPU wire materials: 5 = spectral prism,
+// 6 = photon lens. These remain independent of the global distortion controls.
+uniform float uMaterialMode;
 uniform sampler2D uArt;   // the art pass (half resolution), see art.frag
 uniform float uArtOn;
 // Selected background style (0 = classic). Styled backgrounds keep their own palette: the hue drift,
@@ -118,6 +121,8 @@ void main(){
   // but destroy a photographic logo, so every warp is multiplied by
   // (1.0-hasLogo) — a no-op in logo mode.
   vec2 suv=baseUv;
+  float prismMode=1.0-step(.5,abs(uMaterialMode-5.0));
+  float photonMode=1.0-step(.5,abs(uMaterialMode-6.0));
    // 1) Gravitational lensing: true 1/r^2 central magnification.
    // Clamp the displaced UV to [0,1] — near the center the magnification can
    // push it well outside the buffer, which would sample clamped black borders.
@@ -132,6 +137,16 @@ void main(){
   // 3) Barrel/lens breathing (pulse-driven).
   { vec2 bp=suv-.5; float r2=dot(bp,bp);
     suv=.5+bp*(1.0+(.02+.05*beat)*r2*(1.0-calm)); }
+
+  // The photon material gets a restrained annular gravitational lens. Unlike
+  // the general scene warp this is localized around the photon orbit, so the
+  // rest of the composed model stays crisp and stable.
+  { vec2 lensP=(suv-.5)*vec2(uResolution.x/max(uResolution.y,1.),1.);
+    float lensR=length(lensP);
+    float orbit=.215+.004*sin(uTime*.72);
+    float annulus=exp(-deSquare((lensR-orbit)/.030));
+    float deflect=(.0015+.0035*beat+.0015*mlev)*annulus*photonMode;
+    suv=clamp(suv-normalize(lensP+vec2(1e-5))*deflect,0.,1.); }
 
 
   // --- Wild shader events: one warp at a time, picked every 6 s with a smooth envelope ----
@@ -153,7 +168,10 @@ void main(){
   suv=clamp(suv-uPointer*.014*(1.0-calm),0.0,1.0);
   // 4) Chromatic aberration (sample R/B at offset UVs, driven by pulse).
   float cIn=uCut.x*(1.0-calm),cOut=uCut.y*(1.0-calm);
-  vec2 ca=(suv-.5)*((.002+.006*beat)*(1.0-calm)+.03*cIn);          // entry: chromatic split that snaps back
+  vec2 ca=(suv-.5)*((.002+.006*beat)*(1.0-calm)+.03*cIn);
+  // A tiny, persistent RGB separation lets the prism read as dispersive glass
+  // even in clean-composition mode; its pulse is deliberately sub-pixel at rest.
+  ca+=(suv-.5)*(.0008+.0012*beat)*prismMode;
   vec3 scene=vec3(texture(uScene,suv+ca).r,texture(uScene,suv).g,texture(uScene,suv-ca).b);
   if(uC64>.5){
     // Two extra GPU texture taps approximate the VIC-II's composite-video
@@ -224,6 +242,14 @@ void main(){
   { float fl=cIn*cIn*cIn;   // ENTRY: the new form lands with an exposure punch on the downbeat (wires + glow, not the background)
     scene*=1.+1.4*fl; bloom*=1.+1.6*fl; }
   vec3 hdr=(1.0-hasLogo)*bg*(1.0-.75*uGold) + scene*mix(1.35,1.0,hasLogo) + bloom*(.32+uMusicLevel*.70)*mix(1.0,.30,hasLogo);   // little glow over a logo card: it washes out
+  // Photon orbit halo: a cool outer scattering rim and a warm inner caustic,
+  // both formed in HDR before tone mapping so highlights retain their rolloff.
+  { vec2 ringP=(uv-.5)*vec2(uResolution.x/max(uResolution.y,1.),1.);
+    float ringR=length(ringP),orbit=.215+.004*sin(uTime*.72);
+    float outer=exp(-deSquare((ringR-orbit-.018)/.012));
+    float inner=exp(-deSquare((ringR-orbit+.010)/.008));
+    float energy=(.035+.055*beat+.025*mlev)*photonMode*(1.0-.85*hasLogo);
+    hdr+=vec3(.12,.48,1.25)*outer*energy+vec3(1.2,.30,.055)*inner*energy*.55; }
   hdr+=(halation*(.050+.035*uBeatDrive.y)+lensGhost*lensRing*(.010+.016*beat))
        *(1.0-.92*hasLogo)*(1.0-.55*uGold)*uFxAmount;
   hdr+=(streak+rays)*(1.0-.85*hasLogo);

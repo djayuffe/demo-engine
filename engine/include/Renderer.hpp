@@ -194,6 +194,7 @@ private:
   int wireStyle_ = 0;
   bool c64Layer_ = false;
   int uStyle_ = -1, uPostGold_ = -1, uPostClean_ = -1, uPostC64_ = -1, uPostBgStyle_ = -1, uPostPtr_ = -1, uPostPulse_ = -1, uPostDepth_ = -1, uPostGloss_ = -1, uPostCut_ = -1;
+  int uPostMaterial_ = -1;
   // Art pass (procedural background) at half resolution, see shaders/art.frag.
   ArtPass art_;
   int uPostArt_ = -1, uPostArtOn_ = -1;

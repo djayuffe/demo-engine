@@ -399,6 +399,7 @@ bool Renderer::initPost(const std::string& dir) {
   uPostGold_ = glGetUniformLocation(postProgram_, "uGold");
   uPostClean_ = glGetUniformLocation(postProgram_, "uClean");
   uPostC64_ = glGetUniformLocation(postProgram_, "uC64");
+  uPostMaterial_ = glGetUniformLocation(postProgram_, "uMaterialMode");
   uPostBgStyle_ = glGetUniformLocation(postProgram_, "uBgStyle");
   uPostPtr_ = glGetUniformLocation(postProgram_, "uPointer");
   uPostPulse_ = glGetUniformLocation(postProgram_, "uPulse");
@@ -810,6 +811,7 @@ bool Renderer::finishLogoFrame(float time, int width, int height, int /*sceneInd
   if (uPostGold_ >= 0) glUniform1f(uPostGold_, wireStyle_ == 1 ? 1.f : 0.f);
   if (uPostClean_ >= 0) glUniform1f(uPostClean_, wireStyle_ >= 2 || c64Layer_ ? 1.f : 0.f);
   if (uPostC64_ >= 0) glUniform1f(uPostC64_, wireStyle_ == 3 || c64Layer_ ? 1.f : 0.f);
+  if (uPostMaterial_ >= 0) glUniform1f(uPostMaterial_, float(wireStyle_));
   if (uPostBgStyle_ >= 0) glUniform1f(uPostBgStyle_, float(styleFade_.shown));
   if (uPostPtr_ >= 0) glUniform2f(uPostPtr_, ptrX_, ptrY_);
   if (uPostPulse_ >= 0) glUniform1f(uPostPulse_, ptrPulse_);

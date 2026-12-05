@@ -18,7 +18,7 @@ uniform float uMusicLevel;
 uniform vec4 uBeatDrive; // pulse, flash, bass, beat phase
 uniform vec3 uMusicBands; // analysed bass, mid and treble energy
 uniform float uGain;   // density compensation for additive blending (C++: wireGainFor)
-uniform int uStyle;    // 0 = electric, 1 = gold, 2 = PulseGrid, 3 = C64 16-colour raster
+uniform int uStyle;    // 0 electric, 1 gold, 2 PulseGrid, 3 C64, 4 aurora, 5 prism, 6 photon lens
 
 vec3 palette(float t){
   return .50+.50*cos(6.2831853*(vec3(.03,.31,.62)+t));
