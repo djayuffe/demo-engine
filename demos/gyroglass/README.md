@@ -8,10 +8,19 @@ The launcher pairs the model with the engine's nebula art pass, full-resolution 
 make run-aurora-orrery
 ```
 
+Start a specific GPU material mode directly:
+
+```sh
+./build/aurora_orrery --mode prism
+./build/aurora_orrery --mode photon
+```
+
 Build only the executable with:
 
 ```sh
 cmake --build build --target aurora_orrery
 ```
 
-The default CC0 soundtrack is *Wireframe Pulse* (128 BPM). Eight bundled tracks are available; S skips tracks and `--music-preset stars|rendezvous|silicon|pulse|edm|dnb|jazz|ambient` selects a style. The hybrid beat detector follows real attacks and falls back to the BPM clock when playback is unavailable. Use Left/Right to orbit the camera, R to recenter, Q or Esc to quit, and H to view the engine controls. `--silent` keeps the visual beat clock and disables audio.
+The Orrery now has three GPU material modes: **Aurora Glass** (spectral aurora), **Spectral Prism** (dichroic interference and caustics), and **Photon Lens** (a beat-reactive accretion ring with polar jets). M cycles the modes without rebuilding geometry. Up/Down changes orbital speed from 25% to 180%; Left/Right orbits the camera and R recenters it.
+
+The default CC0 soundtrack is *Wireframe Pulse* (128 BPM). Eight bundled tracks are available; S skips tracks and `--music-preset stars|rendezvous|silicon|pulse|edm|dnb|jazz|ambient` selects a style. The hybrid beat detector follows real attacks and falls back to the BPM clock when playback is unavailable. Q or Esc quits, and H shows the engine controls. `--silent` keeps the visual beat clock and disables audio.

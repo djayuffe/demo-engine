@@ -119,6 +119,45 @@ void main(){
     FragColor=vec4(color*uGain*3.1*edge*pulse*(.72+.28*vDepth),1.0);
     return;
   }
+  if(uStyle==5){
+    // Spectral prism: angular interference bands wrap the armillary into a
+    // dichroic glass surface. Treble sharpens the caustic ridges; beat attacks
+    // energize the moving packets without changing the model topology.
+    float beat=clamp(uBeatDrive.x,0.,1.),flash=clamp(uBeatDrive.y,0.,1.);
+    vec3 bands=clamp(uMusicBands,vec3(0.),vec3(1.));
+    float theta=atan(p.z,p.x),radial=length(p.xz);
+    float phase=theta*5.0+p.y*(5.2+bands.y*2.0)+radial*3.1-uTime*(.42+.3*bands.z);
+    vec3 color=.46+.48*cos(phase+vec3(0.,2.15,4.25));
+    float caustic=pow(max(0.,cos(phase*3.0-theta*2.0)),mix(20.,34.,bands.z));
+    float packetLight=packet(clamp(gAlong,0.,1.),gEdge,uTime,music);
+    color=mix(color,vec3(.18,.95,1.),caustic*(.35+.32*flash));
+    color+=vec3(1.,.32,.82)*packetLight*(.3+.8*beat+.6*bands.x)*vDepth;
+    color*=.72+.35*beat+.24*bands.y;
+    FragColor=vec4(color*uGain*3.0*edge*(.7+.3*vDepth),1.0);
+    return;
+  }
+  if(uStyle==6){
+    // Photon lens: relativistic-looking accretion filaments and a hot photon
+    // ring are evaluated around each 3D wire fragment. Bass expands the ring,
+    // while flash and treble power the polar jets and fine photon packets.
+    float beat=clamp(uBeatDrive.x,0.,1.),flash=clamp(uBeatDrive.y,0.,1.);
+    vec3 bands=clamp(uMusicBands,vec3(0.),vec3(1.));
+    float r=max(length(p.xz),.045),theta=atan(p.z,p.x);
+    float photonR=.48+.025*sin(theta*5.-uTime*.7)+.035*bands.x+.025*beat;
+    float ring=exp(-pow((r-photonR)*25.,2.));
+    float disk=exp(-abs(p.y-.08*sin(theta*3.+uTime*.34))*34.)*exp(-abs(r-.82)*5.);
+    float lensPhase=theta*9.+1.7/r-uTime*(1.3+.4*bands.z);
+    float lensFilament=pow(.5+.5*cos(lensPhase),14.)*disk;
+    float jet=exp(-r*5.)*pow(max(0.,abs(p.y)-.45),2.)*4.;
+    float packetLight=packet(clamp(gAlong,0.,1.),gEdge,uTime,music);
+    vec3 color=mix(vec3(.045,.16,.66),vec3(1.,.30,.045),clamp(disk*1.8+ring*.8,0.,1.));
+    color+=vec3(1.,.84,.42)*ring*(.55+beat+flash*.8);
+    color+=vec3(.2,.72,1.)*lensFilament*(.35+.7*bands.y);
+    color+=vec3(.55,.79,1.)*jet*(.2+.65*flash);
+    color+=vec3(1.,.62,.28)*packetLight*(.35+.75*beat+.55*bands.x)*vDepth;
+    FragColor=vec4(color*uGain*3.25*edge*(.72+.28*vDepth),1.0);
+    return;
+  }
 
   float wirePhase=dot(p,vec3(.19,.37,.53))*1.75+length(p.xy)*.23+uTime*.135;
   vec3 wireCycle=palette(wirePhase+music*.12);
